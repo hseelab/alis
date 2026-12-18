@@ -1,0 +1,19 @@
+title: ALiS
+description: A Light Simulator — a C library for FDTD simulations
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: null
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude:
+  - changelog
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }
+  - scope: { path: "manual.ko.md" }
+    values: { lang: ko, title: "ALiS 레퍼런스 매뉴얼" }
+  - scope: { path: "manual.en.md" }
+    values: { title: "ALiS Reference Manual" }

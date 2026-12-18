@@ -1,10 +1,11 @@
+<!-- {% raw %} -->
 # ALiS 레퍼런스 매뉴얼
 
 [English](manual.en.md) | 한국어
 
 > 이 한국어판이 정본이며, 영문판은 번역본입니다.
 
-본 문서는 ALiS와 같은 Artistic License 2.0에 따라 배포됩니다 ([LICENSE](../LICENSE)).
+본 문서는 ALiS와 같은 Artistic License 2.0에 따라 배포됩니다 ([LICENSE](https://github.com/hseelab/alis/blob/master/LICENSE)).
 
 **ALiS**는 **A** **Li**ght **S**imulator의 약자로, FDTD (finite-difference time-domain) 시뮬레이션을 위한 C 언어 라이브러리이다. 이 문서는 ALiS 라이브러리를 사용하여 시뮬레이션을 수행하기 위한 C 소스 파일의 문법을 설명한다.
 
@@ -152,7 +153,7 @@ Dispersive 물질은 conductivity, Drude, Lorentz, critical-points 모델과 그
 #define NUV
 ```
 
-미리 선언되지 않은 dispersive 물질을 직접 fitting하여 쓸 때에는 다음 형식으로 새 `matter`를 정의한다. 각 pole의 변수 개수에 따라 사용되는 [dispersion model](#a2-dispersion-models)이 달라지며, 종류에 관계없이 최대 6개의 pole을 지원한다. 진동수와 감쇠율은 코드의 natural unit이 아니라 $h^{-1}\,\mathrm{eV}$ 단위로 입력한다. 피팅에는 [`dffit.ipynb`](../tools/dffit.ipynb)를 사용할 수 있다.
+미리 선언되지 않은 dispersive 물질을 직접 fitting하여 쓸 때에는 다음 형식으로 새 `matter`를 정의한다. 각 pole의 변수 개수에 따라 사용되는 [dispersion model](#a2-dispersion-models)이 달라지며, 종류에 관계없이 최대 6개의 pole을 지원한다. 진동수와 감쇠율은 코드의 natural unit이 아니라 $h^{-1}\,\mathrm{eV}$ 단위로 입력한다. 피팅에는 [`dffit.ipynb`](https://github.com/hseelab/alis/blob/master/tools/dffit.ipynb)를 사용할 수 있다.
 
 ```c
 matter Matter = {{eps}, {First_Pole, Second_Pole, ...}};
@@ -542,3 +543,5 @@ $$\varepsilon(\omega) = \varepsilon_\infty + \sum_i \chi_i(\omega)$$
 | `H->x[i][j][k]` | $H_x(i,\ j-\tfrac12,\ k-\tfrac12)$ |
 | `H->y[i][j][k]` | $H_y(i-\tfrac12,\ j,\ k-\tfrac12)$ |
 | `H->z[i][j][k]` | $H_z(i-\tfrac12,\ j-\tfrac12,\ k)$ |
+
+<!-- {% endraw %} -->

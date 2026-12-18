@@ -1,10 +1,11 @@
+<!-- {% raw %} -->
 # ALiS Reference Manual
 
 English | [한국어](manual.ko.md)
 
 > This is a translation of the Korean manual, which is the authoritative version.
 
-This document is distributed under the Artistic License 2.0, the same license as ALiS ([LICENSE](../LICENSE)).
+This document is distributed under the Artistic License 2.0, the same license as ALiS ([LICENSE](https://github.com/hseelab/alis/blob/master/LICENSE)).
 
 **ALiS** (**A** **Li**ght **S**imulator) is a C library for finite-difference time-domain (FDTD) simulations. This document describes the syntax of C source files that use the ALiS library to run simulations.
 
@@ -152,7 +153,7 @@ The predefined metals and semiconductors are fits over $400$–$2000\,\mathrm{nm
 #define NUV
 ```
 
-To use a dispersive material that is not predefined, fit it yourself and define a new `matter` in the following form. The [dispersion model](#a2-dispersion-models) used for each pole depends on its number of parameters, and up to 6 poles of any kind are supported. Frequencies and damping rates are given in $h^{-1}\,\mathrm{eV}$, not in the natural units of the code. [`dffit.ipynb`](../tools/dffit.ipynb) can be used for the fitting.
+To use a dispersive material that is not predefined, fit it yourself and define a new `matter` in the following form. The [dispersion model](#a2-dispersion-models) used for each pole depends on its number of parameters, and up to 6 poles of any kind are supported. Frequencies and damping rates are given in $h^{-1}\,\mathrm{eV}$, not in the natural units of the code. [`dffit.ipynb`](https://github.com/hseelab/alis/blob/master/tools/dffit.ipynb) can be used for the fitting.
 
 ```c
 matter Matter = {{eps}, {First_Pole, Second_Pole, ...}};
@@ -542,3 +543,5 @@ $$\varepsilon(\omega) = \varepsilon_\infty + \sum_i \chi_i(\omega)$$
 | `H->x[i][j][k]` | $H_x(i,\ j-\tfrac12,\ k-\tfrac12)$ |
 | `H->y[i][j][k]` | $H_y(i-\tfrac12,\ j,\ k-\tfrac12)$ |
 | `H->z[i][j][k]` | $H_z(i-\tfrac12,\ j-\tfrac12,\ k)$ |
+
+<!-- {% endraw %} -->
