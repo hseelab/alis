@@ -2,18 +2,16 @@ prefix=/usr
 
 all:
 	cd src && make && cd ..
-	gcc -std=c99 -fopenmp -O3 -o bin/alispp bin/alispp.c
-	gcc -std=c99 -fopenmp -O3 -o bin/abench bin/abench.c
 
 install:
 	install -m755 -d $(prefix)/share/doc/alis/examples
-	install -m644 doc/changelog $(prefix)/share/doc/alis/
-	install -m644 doc/copyright $(prefix)/share/doc/alis/
-	install -m644 doc/DFFit.nb $(prefix)/share/doc/alis/
+	install -m644 docs/changelog $(prefix)/share/doc/alis/
+	install -m644 LICENSE $(prefix)/share/doc/alis/copyright
+	install -m644 README.md docs/manual*.md tools/dffit.ipynb $(prefix)/share/doc/alis/
 	install -m644 examples/*.c $(prefix)/share/doc/alis/examples/
 	install -m644 src/libalis.* $(prefix)/lib/
 	install -m644 src/alis*.h $(prefix)/include/
-	install -m755 bin/alis bin/alisp bin/alispp $(prefix)/bin/
+	install -m755 bin/alis bin/alisp $(prefix)/bin/
 
 uninstall:
 	rm -f $(prefix)/bin/alis*
@@ -23,7 +21,6 @@ uninstall:
 	
 clean:
 	cd src && make clean && cd ..
-	rm -f bin/alispp
 	rm -fr examples/*[\ -bd-~] examples/*[\ -\-0-~]c
 
 cleanexamples:
