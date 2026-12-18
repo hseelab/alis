@@ -8,7 +8,7 @@ int main(int argc, char **argv)
 	sur Sur = {{SYM, PBC}, {SYM, PBC}, {PEC, PML}};
 	world W = createWorld(Dom, Res, Sur, "%s", argv[0]);
 
-	matter InGaN  = nk(2.46, 0.045, 1240/450);
+	matter InGaN  = nk(2.46, 0.045, 1240./450);
 	object MQWU   = {Box, {{-INF, INF}, {-INF, INF}, {550, 600}}};
 	object MQWL   = {Box, {{-INF, INF}, {-INF, INF}, {400, 450}}};
 	object Slab   = {Box, {{-INF, INF}, {-INF, INF}, {0, 1000}}};

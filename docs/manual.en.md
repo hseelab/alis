@@ -49,7 +49,7 @@ The `res` structure, which specifies the resolution, is created as follows.
 ```c
 res Res = {dt, {dx}};
 res Res = {dt, {dx}, {hc}};
-res Res = {dt, {dx, dy, dz}, {hc, nsub, msub}};
+res Res = {dt, {dx, dy, dz}, {hc, nsub}};
 res Res = {dt, {dx, dy, dz}, {hc}, {{xmag, xmin, xmax}, ...}};
 ```
 
@@ -59,7 +59,7 @@ The variables are:
 - `dx`, `dy`, `dz`: spatial resolution. If `dy` and `dz` are omitted, $dx=dy=dz$.
 - `hc`: Planck's constant times the speed of light divided by $1\,\mathrm{eV}$, that is, the wavelength of light with a photon energy of $1\,\mathrm{eV}$, in the length unit used in the code. Use $hc=1240$ for lengths in $\mathrm{nm}$ and $hc=1.24$ for lengths in $\mu\mathrm{m}$.
 - `nsub`: number of subdivisions in each of the $x$, $y$ and $z$ directions for subgrid averaging. If omitted, 12 when only dielectric materials are present and 1 when dispersive materials are included.
-- `xmag`, `xmin`, `xmax`: non-uniform grid settings. Outside the region between $x_\mathrm{min}$ and $x_\mathrm{max}$, the grid size in the $x$ direction is enlarged by a factor of $x_\mathrm{mag}$, giving a coarser resolution there. $x_\mathrm{min}\le 0$ and $x_\mathrm{max}\ge 0$ are required.
+- `xmag`, `xmin`, `xmax`: non-uniform grid settings. `xmag` is an integer. Outside the region between $x_\mathrm{min}$ and $x_\mathrm{max}$, the grid size in the $x$ direction is enlarged by a factor of $x_\mathrm{mag}$, giving a coarser resolution there. $x_\mathrm{min}\le 0$ and $x_\mathrm{max}\ge 0$ are required.
 
 `hc` is needed to convert the frequencies (in $h^{-1}\,\mathrm{eV}$) of predefined dispersive materials such as `Ag` and `Al` into the units of the code. It may be omitted for dielectric simulations that do not use predefined materials.
 
@@ -85,7 +85,7 @@ The following values can be used for $x_\mathrm{min}$, $x_\mathrm{max}$, $y_\mat
 The remaining variables set the PML. Default values are used if they are omitted.
 
 - `npml`: PML thickness in FDTD grid cells. Default 12.
-- `smax`, `kmax`, `amax`, `ms`, `ma`: CPML parameters $\sigma_\mathrm{max}$, $\kappa_\mathrm{max}$, $\alpha_\mathrm{max}$, $m_\sigma$ and $m_\alpha$. Defaults are 1, 1, 0, 3.5 and 1.
+- `smax`, `kmax`, `amax`, `ms`, `ma`: CPML parameters $\sigma_\mathrm{max}$, $\kappa_\mathrm{max}$, $\alpha_\mathrm{max}$, $m_\sigma$ and $m_\alpha$. Defaults are 1, 1, 0, 3.5 and 1; if `npml` is 24 or more, the defaults become $\kappa_\mathrm{max}=10$ and $\alpha_\mathrm{max}=0.01$.
 
 ### 1-4. Creating a world
 
@@ -137,6 +137,9 @@ Non-dispersive materials are created with the `n()` macro. For example, a materi
 
 - Perfect metal: `PM`
 - Dielectric: `Air`, `Vacuum`, `n(n)`
+- Lossy medium: `nk(n, k, f)`
+
+`nk(n, k, f)` creates a material with the complex refractive index $n + ik$ at photon energy $f$. It sets $\varepsilon_\infty = n^2 - k^2$ and adds a conductivity pole with $\sigma = 2nkf$, which is a simple way to model a metal or an absorbing medium in single-wavelength simulations. As in other material declarations, $f$ is the photon energy in $\mathrm{eV}$; for example, `nk(2.46, 0.045, 1240./450)` at a wavelength of $450\,\mathrm{nm}$.
 
 Dispersive materials are supported with the conductivity, Drude, Lorentz and critical-points models and their combinations. The following materials are predefined in `alis_m.h`.
 

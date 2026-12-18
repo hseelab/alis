@@ -49,7 +49,7 @@ dom Dom = {{xmin, xmax}, {0}, {zmin, zmax}};
 ```c
 res Res = {dt, {dx}};
 res Res = {dt, {dx}, {hc}};
-res Res = {dt, {dx, dy, dz}, {hc, nsub, msub}};
+res Res = {dt, {dx, dy, dz}, {hc, nsub}};
 res Res = {dt, {dx, dy, dz}, {hc}, {{xmag, xmin, xmax}, ...}};
 ```
 
@@ -59,7 +59,7 @@ res Res = {dt, {dx, dy, dz}, {hc}, {{xmag, xmin, xmax}, ...}};
 - `dx`, `dy`, `dz`: 공간 분해능. `dy`와 `dz`를 생략하면 $dx=dy=dz$.
 - `hc`: 플랑크 상수와 광속의 곱을 $1\,\mathrm{eV}$로 나눈 값, 즉 광자 에너지가 $1\,\mathrm{eV}$인 빛의 파장을 코드에서 쓰는 길이 단위로 나타낸 값. 길이 단위로 $\mathrm{nm}$를 쓰면 $hc=1240$, $\mu\mathrm{m}$를 쓰면 $hc=1.24$.
 - `nsub`: subgrid average를 위해 $x$, $y$, $z$ 각 방향으로 나눌 개수. 생략하면 계산에 dielectric 물질만 있는 경우 12, dispersive 물질이 포함된 경우 1.
-- `xmag`, `xmin`, `xmax`: non-uniform grid 설정. $x_\mathrm{min}$과 $x_\mathrm{max}$ 사이를 제외한 바깥 영역의 $x$ 방향 격자 크기를 $x_\mathrm{mag}$배로 키운다. 즉, 바깥 영역에서는 성긴 해상도를 사용한다. $x_\mathrm{min}\le 0$, $x_\mathrm{max}\ge 0$이어야 한다.
+- `xmag`, `xmin`, `xmax`: non-uniform grid 설정. `xmag`는 정수이며, $x_\mathrm{min}$과 $x_\mathrm{max}$ 사이를 제외한 바깥 영역의 $x$ 방향 격자 크기를 $x_\mathrm{mag}$배로 키운다. 즉, 바깥 영역에서는 성긴 해상도를 사용한다. $x_\mathrm{min}\le 0$, $x_\mathrm{max}\ge 0$이어야 한다.
 
 `hc`는 `Ag`, `Al` 등 미리 선언된 dispersive 물질의 진동수($h^{-1}\,\mathrm{eV}$ 단위)를 코드의 단위로 환산하는 데 필요하다. 미리 선언된 물질을 사용하지 않는 dielectric 계산에서는 생략해도 된다.
 
@@ -85,7 +85,7 @@ $x_\mathrm{min}$, $x_\mathrm{max}$, $y_\mathrm{min}$, $y_\mathrm{max}$, $z_\math
 나머지 변수는 PML 설정이며, 생략하면 기본값이 사용된다.
 
 - `npml`: FDTD 격자 단위로 나타낸 PML 두께. 기본값은 12.
-- `smax`, `kmax`, `amax`, `ms`, `ma`: CPML 변수 $\sigma_\mathrm{max}$, $\kappa_\mathrm{max}$, $\alpha_\mathrm{max}$, $m_\sigma$, $m_\alpha$. 기본값은 각각 1, 1, 0, 3.5, 1.
+- `smax`, `kmax`, `amax`, `ms`, `ma`: CPML 변수 $\sigma_\mathrm{max}$, $\kappa_\mathrm{max}$, $\alpha_\mathrm{max}$, $m_\sigma$, $m_\alpha$. 기본값은 각각 1, 1, 0, 3.5, 1이며, `npml`이 24 이상이면 $\kappa_\mathrm{max}=10$, $\alpha_\mathrm{max}=0.01$이 기본값이 된다.
 
 ### 1-4. world 생성
 
@@ -137,6 +137,9 @@ Non-dispersive 물질은 `n()` 매크로 함수로 생성한다. 예를 들어 �
 
 - Perfect metal: `PM`
 - Dielectric: `Air`, `Vacuum`, `n(n)`
+- 손실 매질: `nk(n, k, f)`
+
+`nk(n, k, f)`는 광자 에너지 $f$에서 복소 굴절률 $n + ik$를 갖는 물질을 만든다. $\varepsilon_\infty = n^2 - k^2$에 전도도 $\sigma = 2nkf$인 conductivity pole을 더한 것으로, 단일 파장 계산에서 금속이나 흡수 매질을 간단히 나타낼 때 쓴다. 다른 물질 선언과 마찬가지로 $f$는 $\mathrm{eV}$ 단위의 광자 에너지로 적는다. 예를 들어 파장 $450\,\mathrm{nm}$에서는 `nk(2.46, 0.045, 1240./450)`처럼 쓴다.
 
 Dispersive 물질은 conductivity, Drude, Lorentz, critical-points 모델과 그 조합을 지원하며, 다음 물질이 `alis_m.h` 파일에 미리 선언되어 있다.
 
